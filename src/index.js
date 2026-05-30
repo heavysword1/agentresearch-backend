@@ -4,6 +4,7 @@ const cors = require('cors');
 const { paymentMiddleware, x402ResourceServer } = require('@x402/express');
 const { bazaarResourceServerExtension } = require('@x402/extensions');
 const { ExactEvmScheme } = require('@x402/evm/exact/server');
+const { UptoEvmScheme } = require('@x402/evm/upto/server');
 const { HTTPFacilitatorClient } = require('@x402/core/server');
 
 const pubmedRouter = require('./routes/pubmed');
@@ -42,12 +43,13 @@ try {
   const facilitatorClient = new HTTPFacilitatorClient({ url: rawConfig.url, createAuthHeaders: rawConfig.createAuthHeaders });
   const x402Server = new x402ResourceServer(facilitatorClient)
     .register(X402_NETWORK, new ExactEvmScheme())
+    .register(X402_NETWORK, new UptoEvmScheme())
     .registerExtension(bazaarResourceServerExtension);
 
   app.use(paymentMiddleware(
     {
       'GET /x402/research/pubmed': {
-        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
+        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }, { scheme: 'upto', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
         description: 'Search PubMed biomedical literature (NIH). Filter by query, limit, and sort order.',
         extensions: { bazaar: { info: {
           description: 'Search PubMed biomedical literature database (NIH). Returns peer-reviewed articles with titles, authors, journals, publication dates, and DOIs.',
@@ -64,7 +66,7 @@ try {
       },
 
       'GET /x402/research/arxiv': {
-        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
+        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }, { scheme: 'upto', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
         description: 'Search arXiv preprints for CS, AI, physics, math, and more.',
         extensions: { bazaar: { info: {
           description: 'Search arXiv.org preprint server for cutting-edge research papers. Best for AI/ML, computer science, physics, mathematics, and quantitative biology.',
@@ -81,7 +83,7 @@ try {
       },
 
       'GET /x402/research/openalex': {
-        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
+        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }, { scheme: 'upto', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
         description: 'Search 250M+ scholarly works via OpenAlex. Filter by keyword, topic, year, and sort by citations or recency.',
         extensions: { bazaar: { info: {
           description: 'Search OpenAlex\'s database of 250M+ scholarly works. Returns titles, authors, journals, DOIs, citation counts, and open-access status.',
@@ -100,7 +102,7 @@ try {
       },
 
       'GET /x402/research/authors': {
-        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
+        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }, { scheme: 'upto', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
         description: 'Look up researcher and scientist profiles from OpenAlex. Filter by name and institution.',
         extensions: { bazaar: { info: {
           description: 'Researcher profiles from OpenAlex. Returns h-index, citation counts, works count, institution, ORCID, and top research topics.',
@@ -117,7 +119,7 @@ try {
       },
 
       'GET /x402/research/institutions': {
-        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
+        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }, { scheme: 'upto', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
         description: 'Look up research institution profiles combining OpenAlex and HipoLabs data.',
         extensions: { bazaar: { info: {
           description: 'Research institution profiles from OpenAlex + HipoLabs. Returns works count, citation counts, top research fields, and website.',
@@ -134,7 +136,7 @@ try {
       },
 
       'GET /x402/research/citations': {
-        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
+        accepts: [{ scheme: 'exact', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }, { scheme: 'upto', price: '$0.005', network: X402_NETWORK, payTo: PAY_TO }],
         description: 'Get paper citations and metadata via Crossref. Search by topic or look up by DOI.',
         extensions: { bazaar: { info: {
           description: 'Paper citation counts and metadata via Crossref. Search by topic or look up a specific paper by DOI. Returns citation counts, authors, publisher, and subject areas.',
